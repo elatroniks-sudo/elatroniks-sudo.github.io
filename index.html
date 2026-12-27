@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardy Here for Android — know your garden's climate</title>
+<meta name="description" content="Hardy Here is a friendly gardening reference for the United States. Enter your ZIP code, see your local climate, then check a plant or variety with a source and a date under every fact.">
+<meta name="theme-color" content="#f5f6ee">
+<link rel="canonical" href="https://elatroniks-sudo.github.io/">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hardy Here for Android — know your garden's climate">
+<meta property="og:description" content="Enter your ZIP code, see your local climate, then check a plant or variety with a source and a date under every fact. The Android app is in closed testing.">
+<meta property="og:url" content="https://elatroniks-sudo.github.io/">
+<meta property="og:image" content="https://elatroniks-sudo.github.io/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+
+<style>
+  :root {
+    --paper: #f5f6ee;
+    --panel: rgba(255, 255, 255, 0.9);
+    --text: #122619;
+    --muted: #2f4939;
+    --brand: #175239;
+    --green: #1c5a3c;
+    --border: #c6dbc8;
+    --soft: #e7f0e9;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--soft) 0, var(--paper) 420px, var(--paper) 100%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .wrap {
+    width: min(100% - 2rem, 1040px);
+    margin: 0 auto;
+  }
+
+  a { color: var(--brand); }
+
+  a:focus-visible,
+  .btn:focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--brand);
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    border-radius: 0 0 12px 0;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip:focus { left: 0; }
+
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0.85rem 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--text);
+    margin-right: auto;
+  }
+  .brand img {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+  .brand span {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.01em;
+  }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--panel);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--brand);
+  }
+  .site-nav a:hover { background: var(--soft); }
+
+  .hero { padding: 2rem 0 0.5rem; }
+  .hero-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  @media (min-width: 720px) {
+    .hero-grid {
+      grid-template-columns: 1fr 160px;
+      gap: 2rem;
+    }
+  }
+  .eyebrow {
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--brand);
+  }
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 7vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .lead {
+    margin: 0 0 1rem;
+    font-size: 1.13rem;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  .app-icon {
+    width: 128px;
+    height: 128px;
+    border-radius: 26px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    display: block;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin: 0 0 0.75rem;
+  }
+  .note {
+    margin: 0.85rem 0 0;
+    font-size: 0.98rem;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-size: 1.02rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: #ffffff;
+  }
+  .btn-primary:hover { background: var(--green); }
+  .btn-secondary {
+    background: var(--panel);
+    color: var(--brand);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover { background: var(--soft); }
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  section { padding: 2.25rem 0; }
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.4rem, 4.5vw, 1.85rem);
+    line-height: 1.2;
+  }
+  .section-intro {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .cards {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+  .card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.08rem;
+    color: var(--brand);
+  }
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  }
+  .steps li {
+    counter-increment: step;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+  .steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-bottom: 0.6rem;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    color: var(--brand);
+    font-weight: 700;
+  }
+  .steps h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.08rem;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.35rem;
+  }
+  .panel ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--muted);
+  }
+  .panel li { margin-bottom: 0.35rem; }
+  .panel-links {
+    margin: 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+    padding: 1.75rem 0 2.25rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .site-footer nav { margin: 0.75rem 0 0; }
+  .site-footer nav a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    margin-right: 1.1rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .site-footer p { margin: 0.15rem 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://elatroniks-sudo.github.io/hardy-here-site/">
+      <img src="assets/sign-cutout.png" alt="Hardy Here sign" width="120" height="40">
+      <span>Hardy Here</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="https://elatroniks-sudo.github.io/hardy-here-site/">Website</a>
+      <a href="https://t.me/HardyHere_bot">Telegram bot</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Hardy Here for Android</p>
+        <h1 id="hero-title">Know your garden's climate.</h1>
+        <p class="lead">Hardy Here is a friendly gardening reference for the United States. Enter your ZIP code, see your local climate, then check a plant or variety with a source and date under every fact.</p>
+
+        <p class="pill">Closed testing</p>
+        <p class="note">The Android app is in closed testing. The test APK is shared privately with testers; there is no Google Play listing yet.</p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://elatroniks-sudo.github.io/hardy-here-site/app/">Open the web app</a>
+          <a class="btn btn-secondary" href="https://t.me/HardyHere_bot">Open @HardyHere_bot</a>
+          <a class="quiet-link" href="https://elatroniks-sudo.github.io/hardy-here-site/">About the project</a>
+        </div>
+      </div>
+      <div>
+        <img class="app-icon" src="assets/icon-512.png" alt="Hardy Here app icon" width="128" height="128">
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title">What it does</h2>
+      <p class="section-intro">One place to read your local climate and to check a plant before you decide.</p>
+      <ul class="cards">
+        <li class="card">
+          <h3>Local climate</h3>
+          <p>USDA hardiness zone, NOAA frost dates, season length, soil, rainfall and a trial region for your place.</p>
+        </li>
+        <li class="card">
+          <h3>Check before you plant</h3>
+          <p>Varieties and plants with honest verdicts, and sources with dates you can read yourself.</p>
+        </li>
+        <li class="card">
+          <h3>Your garden</h3>
+          <p>Favorites, My Plants, free spots and watering notes for the beds and pots you actually have.</p>
+        </li>
+        <li class="card">
+          <h3>Native plants and lawn</h3>
+          <p>Native species for your region, plus two lawn approaches to compare.</p>
+        </li>
+        <li class="card">
+          <h3>Languages</h3>
+          <p>English, Spanish and Russian.</p>
+        </li>
+        <li class="card">
+          <h3>Works with Telegram</h3>
+          <p>The same build runs in the Telegram mini app and in the Android app.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="section-intro">Three short steps, no account needed to browse.</p>
+      <ol class="steps">
+        <li>
+          <h3>Enter your ZIP code or use your location</h3>
+          <p>Type a ZIP code or share your position once. Your exact location is not stored.</p>
+        </li>
+        <li>
+          <h3>Read your place</h3>
+          <p>See your zone, frost dates, season length, soil, rainfall and a trial region note.</p>
+        </li>
+        <li>
+          <h3>Check a plant or variety</h3>
+          <p>Open a card and read the verdict together with the source and the date behind it.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="signin-title">
+    <div class="wrap">
+      <h2 id="signin-title">Signing in</h2>
+      <p class="section-intro">Signing in is optional.</p>
+      <div class="panel">
+        <p>You can sign in with Telegram or Google to keep your name with the app. Your garden and your favorites stay on this device. There are no ads and no trackers, and the app stores only what it needs.</p>
+        <nav class="panel-links" aria-label="Legal documents">
+          <a href="https://elatroniks-sudo.github.io/hardy-here-site/android/privacy/">Privacy policy</a>
+          <a href="https://elatroniks-sudo.github.io/hardy-here-site/app/?legal=terms&amp;lang=en">Terms</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">About the project</h2>
+      <div class="panel">
+        <p>Hardy Here is an independent gardening reference for the United States. It is not an official representative of USDA, NOAA, NRCS, All-America Selections, or any university. The data snapshot in use is December 2026.</p>
+        <p>Hardy Here is owned and operated by Igor.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Hardy Here. All rights reserved.</p>
+    <p>Hardy Here is owned and operated by Igor.</p>
+    <nav aria-label="Footer">
+      <a href="https://elatroniks-sudo.github.io/hardy-here-site/">Website</a>
+      <a href="https://elatroniks-sudo.github.io/hardy-here-site/app/">Web app</a>
+      <a href="https://t.me/HardyHere_bot">Telegram bot</a>
+      <a href="https://elatroniks-sudo.github.io/hardy-here-site/android/privacy/">Privacy policy</a>
+      <a href="https://elatroniks-sudo.github.io/hardy-here-site/app/?legal=terms&amp;lang=en">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
